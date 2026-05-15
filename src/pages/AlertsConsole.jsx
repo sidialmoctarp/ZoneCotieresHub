@@ -1,17 +1,22 @@
 // src/pages/AlertsConsole.jsx
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { alerts } from '../data/mockData';
+import { alerts, coastalSites } from '../data/mockData';
 import { AlertCard } from '../components/dashboard/KpiCard';
 
 const AlertsConsole = ({ globalContext, activeCountry, activeSite }) => {
   const { t } = useTranslation();
-  const contextLabel = activeSite && activeCountry ? `${activeSite.name}, ${activeCountry.name_fr}` : 'Vue Globale';
+  const contextLabel = activeSite && activeCountry ? `${activeSite.name}, ${activeCountry.name_fr}` : activeCountry ? activeCountry.name_fr : 'Vue Globale';
 
-  // Filter alerts if they have a site_id and we have a selected site
+  // Filter alerts based on active country and site
   const filteredAlerts = globalContext.siteId 
-    ? alerts.filter(a => a.site_id === globalContext.siteId || !a.site_id) 
-    : alerts;
+    ? alerts.filter(a => a.site_id === globalContext.siteId) 
+    : globalContext.countryId
+      ? alerts.filter(a => {
+          const site = coastalSites.find(s => s.id === a.site_id);
+          return site && site.country_id === globalContext.countryId;
+        })
+      : alerts;
 
   return (
     <div>

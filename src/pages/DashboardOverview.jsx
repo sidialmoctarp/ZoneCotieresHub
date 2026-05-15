@@ -37,8 +37,17 @@ const DashboardOverview = ({ globalContext, activeCountry, activeSite }) => {
     );
   }
 
-  const contextLabel = activeSite && activeCountry ? `${activeSite.name}, ${activeCountry.name_fr}` : 'Vue Globale';
+  const contextLabel = activeSite && activeCountry ? `${activeSite.name}, ${activeCountry.name_fr}` : activeCountry ? activeCountry.name_fr : 'Vue Globale';
   
+  // Filter alerts for the map based on context
+  const filteredAlerts = globalContext.siteId 
+    ? data.alerts.filter(a => a.site_id === globalContext.siteId)
+    : globalContext.countryId 
+      ? data.alerts.filter(a => {
+          const site = data.sites.find(s => s.id === a.site_id);
+          return site && site.country_id === globalContext.countryId;
+        })
+      : data.alerts;
   // Filter sites for the map based on context if a country is selected
   const filteredSites = globalContext.countryId 
     ? data.sites.filter(s => s.country_id === globalContext.countryId)
@@ -60,7 +69,7 @@ const DashboardOverview = ({ globalContext, activeCountry, activeSite }) => {
 
       <div className="grid-cols-4" style={{ marginBottom: '2rem' }}>
         <KpiCard title={t('kpi.sites')} value={mapSites.length.toString()} icon={MapPin} trend={0} trendType="good-up" />
-        <KpiCard title={t('kpi.activeAlerts')} value={data.alerts.length.toString()} icon={Activity} trend={15} trendType="bad-up" />
+        <KpiCard title={t('kpi.activeAlerts')} value={filteredAlerts.length.toString()} icon={Activity} trend={15} trendType="bad-up" />
         <KpiCard title={t('kpi.avgTemp')} value="26.4°C" icon={Thermometer} trend={2.1} trendType="bad-up" />
         <KpiCard title={t('kpi.seaLevelRise')} value="3.4" icon={Waves} trend={0.5} trendType="bad-up" />
       </div>
@@ -80,7 +89,7 @@ const DashboardOverview = ({ globalContext, activeCountry, activeSite }) => {
             <h3 style={{ fontSize: '1.1rem' }}>Alertes Récentes</h3>
           </div>
           <div style={{ padding: '1rem', background: 'var(--bg-tertiary)', borderRadius: '0 0 12px 12px', display: 'flex', flexDirection: 'column', gap: '1rem', flex: 1, overflowY: 'auto' }}>
-            {data.alerts.map(alert => (
+            {filteredAlerts.slice(0, 50).map(alert => (
               <AlertCard 
                 key={alert.id}
                 title={alert.title}

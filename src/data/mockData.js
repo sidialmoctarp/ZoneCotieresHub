@@ -63,11 +63,34 @@ export const waterLevels = [
   { site_id: 101, date: "2023-10-15", sea_level_m: 0.45, tide_level_m: 0.4, surge_level_m: 0.05, risk_class: "Low" }
 ];
 
-export const alerts = [
-  { id: 1, site_id: 103, alert_type: "Érosion accélérée", severity: "Danger", status: "Active", title: "Brèche de la Langue de Barbarie", message: "Élargissement rapide de la brèche observé.", created_at: "2023-10-20T14:30:00Z" },
-  { id: 2, site_id: 106, alert_type: "Risque de Montée des Eaux", severity: "Critical", status: "Active", title: "Alerte Inondation Lagos Island", message: "Niveau de la mer dépassant le seuil critique lors de la marée haute.", created_at: "2023-10-21T08:15:00Z" },
-  { id: 3, site_id: 105, alert_type: "Pollution côtière", severity: "Warning", status: "Acknowledged", title: "Pollution lagunaire Ébrié", message: "Concentration anormale de déchets solides détectée.", created_at: "2023-10-18T10:00:00Z" }
-];
+export const alerts = coastalSites.flatMap((site, index) => {
+  const isCritical = site.risk_level === 'critical';
+  const siteAlerts = [
+    {
+      id: `alert-${site.id}-1`,
+      site_id: site.id,
+      alert_type: isCritical ? "Risque de Montée des Eaux" : "Pollution côtière",
+      severity: isCritical ? "Critical" : "Warning",
+      status: "Active",
+      title: isCritical ? `Alerte Inondation - ${site.name}` : `Anomalie Qualité Eau - ${site.name}`,
+      message: isCritical ? `Niveau de la mer dépassant le seuil critique prévu pour ${site.name}.` : `Concentration anormale de polluants détectée près de ${site.name}.`,
+      created_at: new Date(Date.now() - Math.random() * 86400000).toISOString()
+    }
+  ];
+  if (isCritical || index % 2 === 0) {
+    siteAlerts.push({
+      id: `alert-${site.id}-2`,
+      site_id: site.id,
+      alert_type: "Érosion accélérée",
+      severity: "Danger",
+      status: "Active",
+      title: `Risque d'Érosion - ${site.name}`,
+      message: `Recul du trait de côte supérieur aux prévisions saisonnières observé sur la zone de ${site.name}.`,
+      created_at: new Date(Date.now() - Math.random() * 172800000).toISOString()
+    });
+  }
+  return siteAlerts;
+});
 
 export const biodiversityIndicators = [
   { site_id: 105, date: "2023-10", mangrove_health: "Degraded", reef_health: "N/A", wetland_extent: 450, biodiversity_score: 55, ndvi: 0.42 },

@@ -71,22 +71,54 @@ const SatelliteMap = ({ globalContext, activeCountry, activeSite }) => {
               <span>Standard (OSM)</span>
             </label>
             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-              <input type="radio" name="layer" checked={activeLayer === 'satellite'} onChange={() => setActiveLayer('satellite')} disabled={!isApiActive} />
-              <span style={{ opacity: isApiActive ? 1 : 0.5 }}>Satellite Haute Résolution</span>
+              <input type="radio" name="layer" checked={activeLayer === 'satellite'} onChange={() => setActiveLayer('satellite')} />
+              <span>Satellite Haute Résolution</span>
             </label>
             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-              <input type="radio" name="layer" checked={activeLayer === 'ndvi'} onChange={() => setActiveLayer('ndvi')} disabled={!isApiActive} />
-              <span style={{ opacity: isApiActive ? 1 : 0.5 }}>Indice de Végétation (NDVI)</span>
+              <input type="radio" name="layer" checked={activeLayer === 'ndvi'} onChange={() => setActiveLayer('ndvi')} />
+              <span>Indice de Végétation (NDVI)</span>
             </label>
             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-              <input type="radio" name="layer" checked={activeLayer === 'ndwi'} onChange={() => setActiveLayer('ndwi')} disabled={!isApiActive} />
-              <span style={{ opacity: isApiActive ? 1 : 0.5 }}>Indice d'Eau (NDWI)</span>
+              <input type="radio" name="layer" checked={activeLayer === 'ndwi'} onChange={() => setActiveLayer('ndwi')} />
+              <span>Indice d'Eau (NDWI)</span>
             </label>
             <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer' }}>
-              <input type="radio" name="layer" checked={activeLayer === 'erosion'} onChange={() => setActiveLayer('erosion')} disabled={!isApiActive} />
-              <span style={{ opacity: isApiActive ? 1 : 0.5 }}>Risque d'Érosion</span>
+              <input type="radio" name="layer" checked={activeLayer === 'erosion'} onChange={() => setActiveLayer('erosion')} />
+              <span>Risque d'Érosion</span>
             </label>
           </div>
+
+          {activeLayer === 'ndvi' && (
+            <div style={{ padding: '1rem', background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
+              <h4 style={{ fontSize: '0.9rem', marginBottom: '0.5rem' }}>Légende NDVI</h4>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#15803d', display: 'inline-block', borderRadius: '3px'}}></span> Végétation Dense (Saine)</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#22c55e', display: 'inline-block', borderRadius: '3px'}}></span> Végétation Saine</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#eab308', display: 'inline-block', borderRadius: '3px'}}></span> Végétation Clairsemée</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#f97316', display: 'inline-block', borderRadius: '3px'}}></span> Végétation Stressée</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem' }}><span style={{width:'15px', height:'15px', background:'#ef4444', display: 'inline-block', borderRadius: '3px'}}></span> Sols Nus / Sans végétation</div>
+            </div>
+          )}
+          
+          {activeLayer === 'ndwi' && (
+            <div style={{ padding: '1rem', background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
+              <h4 style={{ fontSize: '0.9rem', marginBottom: '0.5rem' }}>Légende NDWI</h4>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#1e3a8a', display: 'inline-block', borderRadius: '3px'}}></span> Eau Profonde</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#3b82f6', display: 'inline-block', borderRadius: '3px'}}></span> Masse d'eau</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#7dd3fc', display: 'inline-block', borderRadius: '3px'}}></span> Eau Peu Profonde / Marécage</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem' }}><span style={{width:'15px', height:'15px', background:'#e2e8f0', display: 'inline-block', borderRadius: '3px'}}></span> Sols Secs / Terres</div>
+            </div>
+          )}
+
+          {activeLayer === 'erosion' && (
+            <div style={{ padding: '1rem', background: 'var(--bg-tertiary)', borderRadius: '8px' }}>
+              <h4 style={{ fontSize: '0.9rem', marginBottom: '0.5rem' }}>Légende Risque Érosion</h4>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#b91c1c', display: 'inline-block', borderRadius: '3px'}}></span> Érosion Sévère (jusqu'à 20cm)</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#f87171', display: 'inline-block', borderRadius: '3px'}}></span> Érosion Modérée</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#fef08a', display: 'inline-block', borderRadius: '3px'}}></span> Stable</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem', marginBottom: '0.3rem' }}><span style={{width:'15px', height:'15px', background:'#4ade80', display: 'inline-block', borderRadius: '3px'}}></span> Dépôt Modéré</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.8rem' }}><span style={{width:'15px', height:'15px', background:'#166534', display: 'inline-block', borderRadius: '3px'}}></span> Dépôt Important (jusqu'à 10cm)</div>
+            </div>
+          )}
 
           <div style={{ marginTop: 'auto', paddingTop: '1rem', borderTop: '1px solid var(--border-color)', fontSize: '0.85rem', color: 'var(--text-muted)' }}>
             <p><strong>Note:</strong> Activez l'API backend pour débloquer les tuiles NDVI/NDWI avancées.</p>
@@ -94,17 +126,18 @@ const SatelliteMap = ({ globalContext, activeCountry, activeSite }) => {
         </div>
 
         <div className="card" style={{ gridColumn: 'span 3', padding: 0, overflow: 'hidden', position: 'relative' }}>
-          {!isApiActive && (
-            <div style={{ position: 'absolute', top: 0, left: 0, right: 0, background: 'rgba(239, 68, 68, 0.9)', color: 'white', padding: '0.5rem', textAlign: 'center', zIndex: 1000 }}>
-              Mode restreint : Les couches satellitaires spécifiques nécessitent une clé API backend.
-            </div>
-          )}
-          {isApiActive && activeLayer !== 'osm' && (
+          {activeLayer !== 'osm' && (
             <div style={{ position: 'absolute', top: 0, left: 0, right: 0, background: 'rgba(16, 185, 129, 0.9)', color: 'white', padding: '0.5rem', textAlign: 'center', zIndex: 1000 }}>
-              Simulation en direct : Rendu de la couche {activeLayer.toUpperCase()} via le backend.
+              Simulation : Rendu de la couche {activeLayer.toUpperCase()}.
             </div>
           )}
-          <MapPanel sites={mapSites} height="600px" />
+          <MapPanel 
+            sites={mapSites} 
+            height="600px" 
+            activeLayer={activeLayer}
+            activeSite={activeSite}
+            activeCountry={activeCountry}
+          />
         </div>
       </div>
     </div>
